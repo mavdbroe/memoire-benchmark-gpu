@@ -1,0 +1,18 @@
+Expérience 1 : Multiplication de Matrices (N x N)
+Résultats Obtenus :
+| Taille (N) | Temps CPU (ms) | Temps GPU (ms) | Ratio (CPU/GPU) |
+| :--- | :--- | :--- | :--- |
+| 256 | 19.82 | 268.69 | ~0.07x |
+| 512 | 44.74 | 1.32 | ~33.9x |
+| 1024 | 619.50 | 6.48 | ~95.6x |
+| 2048 | 5402.92 | 45.79 | ~118.0x |
+
+Analyse Détaillée :
+
+Pour N=256 : Le CPU est 13 fois plus rapide que le GPU. C'est un résultat parfait qui illustre magnifiquement le problème de la surcharge (overhead). Le temps nécessaire pour transférer les matrices vers et depuis le GPU (268 ms) est bien plus long que le temps que met le CPU pour simplement faire le calcul (20 ms).
+
+Pour N=512 : Le changement est spectaculaire. C'est le point de bascule. Le volume de calculs est devenu suffisamment grand pour que le parallélisme massif du GPU "amortisse" le coût du transfert de données. Le GPU est maintenant presque 34 fois plus rapide.
+
+Pour N=1024 et N=2048 : Le gain du GPU explose. Il devient environ 100 fois plus rapide que la version CPU optimisée. Cela démontre que pour les tâches massivement parallèles et "compute-bound" (limitées par la puissance de calcul), le GPU est dans son élément.
+
+Conclusion de l'expérience 1 : L'hypothèse est validée. Le déchargement sur GPU pour la multiplication de matrices n'est pertinent qu'à partir d'une taille de problème critique (ici, entre 256 et 512) qui justifie le coût du transfert de données. Au-delà de ce seuil, les gains de performance sont exponentiels.

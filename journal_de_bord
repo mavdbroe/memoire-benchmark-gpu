@@ -1,0 +1,145 @@
+Journal de Bord - Mémoire de Master
+Auteur : Van den Broeck, Maxime
+Projet : Offloading real-time workload on heterogeneous accelerators
+Période : Fin juillet - 7 Août 2025
+
+Entrée 1 : Démarrage du Projet et Première Crise (fin juillet 2025)
+Objectif : Mettre en place un environnement de développement CUDA sur Pop!_OS.
+
+Actions :
+
+Installation du système d'exploitation Pop!_OS.
+
+Tentative d'installation du CUDA Toolkit via la commande sudo apt install cuda-toolkit.
+
+Problèmes Rencontrés :
+
+E: Impossible de trouver le paquet cuda-toolkit.
+
+Diagnostic : Les dépôts logiciels par défaut de Pop!_OS ne contiennent pas les paquets CUDA officiels de NVIDIA.
+
+Solution : Ajout du dépôt officiel NVIDIA via un fichier cuda-keyring.
+
+La nouvelle tentative d'installation sudo apt install cuda a échoué à mi-chemin.
+
+Diagnostic : Erreur Aucun espace disponible sur le périphérique. Le disque système était plein. L'installation s'est interrompue dans un état "cassé".
+
+Conclusion de la journée : Échec de l'installation, système potentiellement instable.
+
+Entrée 2 : Crash Système et Récupération Complète (début août 2025)
+Objectif : Réparer le système qui ne démarre plus.
+
+Actions :
+
+Redémarrage de l'ordinateur suite à l'échec d'installation.
+
+Problèmes Rencontrés :
+
+Le système ne démarre plus graphiquement. Boucle sur l'erreur [FAILED] Failed to start GNOME Display Manager.
+
+La console texte TTY (Ctrl+Alt+F3) est inaccessible (écran noir avec curseur clignotant), indiquant un crash système à bas niveau.
+
+L'accès au menu de démarrage GRUB via les touches Shift ou Esc est impossible (intercepté par le menu BIOS de l'ordinateur HP).
+
+Plan de Récupération :
+
+Création d'une clé USB "Live" de Pop!_OS sur un autre ordinateur.
+
+Démarrage de l'ordinateur en panne depuis la clé USB.
+
+Accès aux fichiers du disque interne et sauvegarde complète du dossier personnel sur un disque dur externe.
+
+Décision : Face à l'instabilité profonde du système, une réinstallation propre est la solution la plus fiable.
+
+Exécution : Lancement d'une "Clean Install" de Pop!_OS depuis la clé USB, effaçant le disque et repartant sur des bases saines.
+
+Conclusion de la journée : Perte de l'ancien système, mais les données sont sauvegardées et un nouveau système propre est installé. Le problème est résolu "une bonne fois pour toutes".
+
+Entrée 3 : Configuration Méthodique et Finalisation de l'Environnement (7 Août 2025)
+Objectif : Installer correctement tous les outils de développement sur le nouveau système, en évitant les erreurs précédentes.
+
+Actions :
+
+Mises à jour complètes du système (apt update && upgrade).
+
+Installation et configuration de Timeshift. Création d'un premier snapshot "Système Propre".
+
+Installation du pilote NVIDIA via sudo ubuntu-drivers autoinstall. Création d'un snapshot "Pilote Installé".
+
+Installation du CUDA Toolkit via la commande ciblée sudo apt install cuda-toolkit-12-5 pour éviter les conflits de dépendances avec pop-desktop.
+
+Configuration des variables d'environnement (PATH et LD_LIBRARY_PATH) de manière permanente dans le fichier ~/.profile.
+
+Installation et configuration de VS Code avec les extensions C/C++ et CUDA.
+
+Vérification finale avec nvcc --version qui renvoie Cuda compilation tools, release 12.5.
+
+Conclusion de la journée : L'environnement de développement est stable, complet et fonctionnel. Un point de restauration Timeshift a été créé.
+
+Entrée 4 : Phase 4 - Expériences Fondamentales : CPU vs. GPU
+Date : 9 Août 2025
+
+Objectif : Quantifier et comparer la performance du déchargement sur GPU pour des algorithmes de nature différente.
+
+Expérience 1 : Multiplication de Matrices (Compute-Bound)
+
+Résultats :
+| Taille (N) | Temps CPU (ms) | Temps GPU (ms) |
+| :--- | :--- | :--- |
+| 256 | 7.96 | 259.18 |
+| 512 | 44.61 | 1.31 |
+| 1024 | 616.82 | 6.34 |
+| 2048 | 5502.89 | 41.95 |
+
+Analyse : Le point de bascule se situe entre N=256 et N=512. Au-delà, l'accélération GPU est massive (>100x), typique pour les tâches denses en calcul.
+
+Expérience 2 : Filtre de Convolution 2D (Memory-Bound)
+
+Défi : Correction d'une anomalie de mesure due à l'optimisation agressive du compilateur.
+
+Résultats Définitifs :
+| Taille (N) | Temps CPU (ms) | Temps GPU (ms) |
+| :--- | :--- | :--- |
+| 512 | 0.77 | 309.53 |
+| 1024 | 5.69 | 1.71 |
+| 2048 | 8.34 | 4.88 |
+| 4096 | 33.31 | 16.79 |
+
+Analyse : Le point de bascule se situe entre N=1024 et N=2048. L'accélération est significative mais plus modeste, montrant une sensibilité différente à la surcharge.
+
+Conclusion de la phase : Le gain du déchargement sur GPU et le point de bascule ne sont pas universels mais dépendent fortement de la nature de l'algorithme.
+
+Entrée 5 : Phase 5 - Expériences Avancées : Débit, Précision et Optimisation
+Date : 10 Août 2025
+
+Objectif : Approfondir l'analyse en explorant trois dimensions avancées du calcul sur GPU.
+
+Expérience 3 : Optimisation du Débit (Exécution Asynchrone)
+
+Résultats (pour 50 tâches de taille 1024x1024) :
+
+Temps Synchrone : 573.007 ms
+
+Temps Asynchrone : 169.601 ms
+
+Analyse : L'approche asynchrone est 3.38x plus rapide. L'utilisation des CUDA Streams permet de masquer la latence des transferts de données, augmentant ainsi drastiquement le débit, ce qui est crucial pour les applications temps réel.
+
+Expérience 4 : Impact de la Précision (Float vs. Double)
+
+Résultats (Matmul N=2048) :
+
+CPU : 5502 ms (float) vs. 19445 ms (double) -> ~3.5x plus lent
+
+GPU : 41.95 ms (float) vs. 116.55 ms (double) -> ~2.8x plus lent
+
+Analyse : Le passage en double précision dégrade fortement les performances, surtout sur le CPU. Le ralentissement sur le GPU, bien que présent, est moins important que prévu, car le temps total reste influencé par les transferts mémoires qui ne font que doubler. L'expérience valide le compromis performance/précision au cœur de l'architecture des GPU grand public.
+
+Expérience 5 : Impact de l'Optimisation du Kernel (Naïf vs. Optimisé)
+
+Résultats (Matmul N=2048) :
+
+GPU Naïf : 41.94 ms
+
+GPU Optimisé : 28.59 ms
+
+Analyse : Le kernel optimisé avec la mémoire partagée est 1.46x plus rapide pour les grandes matrices. Cette optimisation manuelle, qui minimise les accès à la mémoire globale lente, est indispensable pour atteindre les performances maximales du matériel.

@@ -1,0 +1,4 @@
+Taille,Temps CPU (ms),Temps GPU Naif (ms),Temps GPU Optimise (ms)
+512,51.0847,295.93,1.23353
+1024,601.194,6.51752,5.25438
+2048,8080.44,41.9451,28.5905
