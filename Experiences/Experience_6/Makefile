@@ -1,4 +1,4 @@
-# --- Makefile Avancé Corrigé ---
+# --- Makefile ---
 
 # Compilateurs et options générales
 NVCC = nvcc
@@ -20,7 +20,7 @@ TARGET_DOUBLE = benchmark_double
 CU_SOURCES_DOUBLE = kernel_double.cu
 CXX_SOURCES_DOUBLE = main_double.cpp
 CU_OBJS_DOUBLE = $(CU_SOURCES_DOUBLE:.cu=.o)
-CXX_OBJS_DOUBLE = $(CXX_SOURCES_DOUBLE:.cpp=.o)   # <--- CORRIGÉ ICI
+CXX_OBJS_DOUBLE = $(CXX_SOURCES_DOUBLE:.cpp=.o)
 OBJS_DOUBLE = $(CU_OBJS_DOUBLE) $(CXX_OBJS_DOUBLE)
 
 # Règle principale : "make all" compile tout

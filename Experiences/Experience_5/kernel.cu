@@ -1,7 +1,7 @@
 #include <iostream>
 #include <vector>
 
-// Le kernel reste identique. Il effectue le calcul pur.
+// Le kernel effectue le calcul pur.
 __global__ void matrix_mul_kernel(const float* A, const float* B, float* C, int N) {
     int row = blockIdx.y * blockDim.y + threadIdx.y;
     int col = blockIdx.x * blockDim.x + threadIdx.x;
@@ -40,7 +40,6 @@ void matrix_mul_gpu_sync(const std::vector<float>& h_A, const std::vector<float>
     cudaFree(d_C);
 }
 
-// Nouvelle fonction wrapper ASYNCHRONE
 // PREND DES POINTEURS DE MÉMOIRE ÉPINGLÉE ET UN STREAM EN ARGUMENT
 void matrix_mul_gpu_async(float* h_A_pinned, float* h_B_pinned, float* h_C_pinned, float* d_A, float* d_B, float* d_C, int N, cudaStream_t stream) {
     size_t bytes = N * N * sizeof(float);

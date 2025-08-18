@@ -143,3 +143,34 @@ GPU Naïf : 41.94 ms
 GPU Optimisé : 28.59 ms
 
 Analyse : Le kernel optimisé avec la mémoire partagée est 1.46x plus rapide pour les grandes matrices. Cette optimisation manuelle, qui minimise les accès à la mémoire globale lente, est indispensable pour atteindre les performances maximales du matériel.
+
+Entrée 6 : Phase 6 - Tentative d'Évaluation de SYCL et Conclusion sur la Maturité de l'Écosystème
+Date : 11 Août 2025
+
+Objectif : Évaluer la portabilité et la performance de SYCL, un standard ouvert pour la programmation hétérogène, en le comparant aux implémentations natives (CUDA/OpenMP), conformément au plan du pré-mémoire.
+
+Tentative 1 : Toolkit Intel oneAPI DPC++
+
+Action : Installation via le dépôt apt officiel d'Intel.
+
+Résultat : La compilation du code a réussi, mais l'exécution a échoué avec l'erreur No device of requested type 'gpu' available.
+
+Diagnostic : Le runtime SYCL d'Intel, dans sa configuration par défaut, ne reconnaît pas et ne peut pas piloter le matériel GPU NVIDIA de la plateforme de test.
+
+Tentative 2 : Toolkit AdaptiveCpp (Open SYCL) via Dépôt apt
+
+Action : Tentative d'ajout du dépôt apt officiel d'AdaptiveCpp.
+
+Résultat : Échecs multiples dus à des erreurs PPA not found, 403 Forbidden, Nom ou service inconnu et aucune donnée OpenPGP valable.
+
+Diagnostic : Les dépôts apt du projet sont actuellement non fonctionnels ou leurs URLs de configuration ont changé, rendant cette méthode d'installation inutilisable.
+
+Tentative 3 : Toolkit AdaptiveCpp via Compilation depuis le Code Source
+
+Action : Téléchargement du code source de la version stable 0.9.4 et tentative de compilation manuelle.
+
+Résultat : Après l'installation de nombreuses dépendances (libclang-14-dev), la compilation a échoué avec une erreur fatale (fatal error: 'cmath' file not found) déclenchée par une incompatibilité de versions (warning: CUDA version is newer than the latest supported version 11.5).
+
+Diagnostic : Incompatibilité fondamentale entre la chaîne d'outils plus ancienne requise par cette version d'AdaptiveCpp (basée sur Clang/LLVM 14) et la version très récente du CUDA Toolkit (12.5) installée sur le système.
+
+Conclusion Finale de l'Expérience : L'évaluation expérimentale de SYCL est abandonnée en raison d'obstacles techniques insurmontables liés à la configuration de l'écosystème. Cette difficulté d'installation constitue en soi un résultat de recherche pertinent sur l'état de maturité des standards ouverts par rapport aux écosystèmes propriétaires.

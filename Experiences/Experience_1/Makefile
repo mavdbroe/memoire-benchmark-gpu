@@ -20,7 +20,7 @@ OBJS = $(CU_OBJS) $(CXX_OBJS)
 # -O3 : Optimisation maximale
 # -Wall : Affiche tous les avertissements
 CXXFLAGS = -O3 -Wall -fopenmp
-# -arch=sm_75 : Spécifie l'architecture de votre GPU (Turing pour une RTX 2060)
+# -arch=sm_75 : Spécifie l'architecture de notre GPU (Turing pour une RTX 2060)
 # --std=c++17 : Utilise le standard C++17
 NVCCFLAGS = -O3 -arch=sm_75 --std=c++17
 

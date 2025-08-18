@@ -5,10 +5,8 @@
 #include <omp.h>
 #include <numeric> // Pour std::accumulate
 
-// La fonction GPU reste inchangée
 void convolution_gpu(const std::vector<float>& input, std::vector<float>& output, int width, int height, const std::vector<float>& kernel);
 
-// MODIFICATION : La fonction CPU retourne maintenant un float
 float convolution_cpu(const std::vector<float>& input, std::vector<float>& output, int width, int height, const std::vector<float>& kernel);
 
 void initialize_image(std::vector<float>& image, int width, int height) {
@@ -38,7 +36,6 @@ int main() {
 
         // --- Test CPU ---
         auto start_cpu = std::chrono::high_resolution_clock::now();
-        // MODIFICATION : On stocke la valeur de retour
         dummy_cpu_result = convolution_cpu(h_inputImage, h_outputImage, width, height, blur_kernel);
         auto end_cpu = std::chrono::high_resolution_clock::now();
         std::chrono::duration<double, std::milli> cpu_duration = end_cpu - start_cpu;
@@ -61,7 +58,6 @@ int main() {
     return 0;
 }
 
-// MODIFICATION : La fonction retourne la somme de tous les pixels de sortie
 float convolution_cpu(const std::vector<float>& input, std::vector<float>& output, int width, int height, const std::vector<float>& kernel) {
     const int kernel_width = 3;
     const int kernel_radius = kernel_width / 2;
